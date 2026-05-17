@@ -4,84 +4,104 @@ const Boarding = require('./models/Boarding');
 
 const sampleBoardings = [
   {
-    title: "Modern Studio near University",
+    title: "Cozy Pink Room for Girls",
     location: "Borella, Colombo 08",
-    price: 14000,
-    type: "Gents",
+    price: 12500,
+    type: "Ladies",
     amenities: ["WiFi", "Hot Water", "Security"],
     phone: "071-1234567",
-    description: "Clean and quiet room, 5 min walk to General Hospital. Meals available on request.",
-    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400"
+    description: "Beautiful pink themed room perfect for girls. Comfortable bedding, study desk, and 24/7 security. Close to university.",
+    image: "https://images.unsplash.com/photo-1584622180421-ba42d78624b8?w=400"
   },
   {
-    title: "Ladies Luxury Annex",
+    title: "Modern Hostel Vibes",
     location: "Bambalapitiya, Colombo 04",
-    price: 18000,
-    type: "Ladies",
-    amenities: ["AC", "Attached Bathroom", "WiFi", "Security Cameras"],
-    phone: "076-9876543",
-    description: "Safe and secure boarding for working ladies. Walking distance to Galle Road.",
-    image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=400"
-  },
-  {
-    title: "Budget Room for Workers",
-    location: "Maradana, Colombo 10",
-    price: 8500,
-    type: "Gents",
-    amenities: ["Near Train Station", "Fan", "Common Kitchen"],
-    phone: "070-5555123",
-    description: "Affordable option near Maradana station. Perfect for daily commuters.",
-    image: "https://images.unsplash.com/photo-1555854817-30e7f83eada6?w=400"
-  },
-  {
-    title: "Cozy Shared Boarding",
-    location: "Nugegoda",
     price: 10000,
     type: "Both",
-    amenities: ["WiFi", "Parking", "Water 24/7"],
-    phone: "077-4441122",
-    description: "Well-maintained boarding near Nugegoda flyover. Suitable for couples and individuals.",
-    image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=400"
+    amenities: ["AC", "WiFi", "Meals", "Security Cameras"],
+    phone: "076-9876543",
+    description: "Trendy co-ed hostel with common areas, game room, and friendly atmosphere. Perfect for meeting people.",
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400"
   },
   {
-    title: "Executive Single Room",
-    location: "Rajagiriya",
-    price: 20000,
+    title: "Cheerful Student Quarters",
+    location: "Nugegoda",
+    price: 9500,
     type: "Gents",
-    amenities: ["AC", "Meals Included", "Hot Water", "TV", "WiFi"],
-    phone: "072-3339988",
-    description: "Premium boarding near Parliament Road. All utilities included in rent.",
-    image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400"
+    amenities: ["WiFi", "Parking", "Study Room"],
+    phone: "077-4441122",
+    description: "Bright and cheerful rooms designed for students. Shared study area, common kitchen, and parking facility.",
+    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400"
   },
   {
-    title: "Student Haven",
-    location: "Dehiwala",
-    price: 11000,
+    title: "Luxury Ladies Palace",
+    location: "Colombo 07",
+    price: 18500,
     type: "Ladies",
-    amenities: ["Study Room", "WiFi", "Security"],
-    phone: "078-2227766",
-    description: "Perfect for university students. Quiet environment ideal for studying.",
-    image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=400"
+    amenities: ["AC", "Meals", "Hot Water", "TV", "WiFi", "Security"],
+    phone: "071-5555123",
+    description: "Premium boarding for working ladies. Spacious rooms, home-cooked meals included, and round-the-clock security.",
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400"
   },
   {
-    title: "Sea View Boarding",
+    title: "Budget Friendly Workers Haven",
+    location: "Maradana, Colombo 10",
+    price: 8000,
+    type: "Gents",
+    amenities: ["Fan", "WiFi", "Common Kitchen"],
+    phone: "070-5555123",
+    description: "Affordable and comfortable stay for working professionals. Located near Maradana station for easy commute.",
+    image: "https://images.unsplash.com/photo-1549738505-8387e7234453?w=400"
+  },
+  {
+    title: "Sunny Valley Boarding",
+    location: "Dehiwala",
+    price: 13000,
+    type: "Both",
+    amenities: ["WiFi", "Study Area", "Security"],
+    phone: "078-2227766",
+    description: "Bright and airy rooms with garden view. Perfect for students and young professionals. Peaceful area.",
+    image: "https://images.unsplash.com/photo-1551632786-de41ec297e58?w=400"
+  },
+  {
+    title: "Beachside Paradise",
     location: "Wellawatte, Colombo 06",
     price: 16000,
     type: "Both",
     amenities: ["Sea View", "AC", "WiFi", "Balcony"],
     phone: "071-8884455",
-    description: "Beautiful boarding with sea breeze. Walking distance to Wellawatte beach.",
-    image: "https://images.unsplash.com/photo-1561501900-3701fa6a0864?w=400"
+    description: "Amazing sea view from the balcony. Close to the beach, perfect for morning walks. Modern amenities.",
+    image: "https://images.unsplash.com/photo-1555897881-da2edd32e96f?w=400"
   },
   {
-    title: "Uptown Private Room",
-    location: "Colombo 07",
-    price: 22000,
-    type: "Ladies",
-    amenities: ["AC", "Private Entrance", "Kitchenette", "WiFi"],
-    phone: "076-6663344",
-    description: "Quiet and safe room in premium area. Close to embassies and hospitals.",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400"
+    title: "Executive Business Rooms",
+    location: "Rajagiriya",
+    price: 19000,
+    type: "Gents",
+    amenities: ["AC", "Meals", "Hot Water", "TV", "WiFi", "Parking"],
+    phone: "072-3339988",
+    description: "Professional accommodation near Parliament Road. All utilities included. Perfect for business travelers.",
+    image: "https://images.unsplash.com/photo-1545321503-4f7c71ef8823?w=400"
+  },
+  {
+    title: "Garden House with Greenery",
+    location: "Colombo 03",
+    price: 11500,
+    type: "Both",
+    amenities: ["WiFi", "Garden", "Parking", "Hot Water"],
+    phone: "076-5555789",
+    description: "Spacious rooms with garden surroundings. Fresh air, peaceful environment. Great for nature lovers.",
+    image: "https://images.unsplash.com/photo-1616003325521-cc4f5b89b61e?w=400"
+  },
+  {
+    title: "Cozy Family Boarding",
+    location: "Colombo 05",
+    price: 15000,
+    type: "Both",
+    amenities: ["AC", "WiFi", "Meals", "Security", "Hot Water"],
+    phone: "077-8889999",
+    description: "Homely atmosphere with caring management. Perfect for families and couples. All modern facilities included.",
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400"
   }
 ];
 
