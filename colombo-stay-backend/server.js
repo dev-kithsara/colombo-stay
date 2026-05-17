@@ -1,27 +1,29 @@
-require('dotenv').config();
+require('dotenv').config();                              // ✅ Load env variables
 const express = require('express');
 const cors = require('cors');
-const connectDB = require('./config/db');
+const connectDB = require('./config/db');              // ✅ MongoDB connection
+const boardingRoutes = require('./routes/boardingRoutes');
 
 const app = express();
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+// ✅ Middlewares
+app.use(cors());                                         // ✅ CORS enabled
+app.use(express.json());                                 // ✅ JSON body parser
 
-// Connect to MongoDB
+// ✅ Connect Database
 connectDB();
 
 const PORT = process.env.PORT || 5000;
 
-// Routes
+// ✅ Routes
 app.get('/', (req, res) => {
   res.json({ message: 'API is running' });
 });
 
-// Start server
+// ✅ Mount boarding routes at /api/boardings
+app.use('/api/boardings', boardingRoutes);
+
+// ✅ Start server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
-
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
