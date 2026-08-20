@@ -7,11 +7,12 @@ const {
   updateBoarding,
   deleteBoarding
 } = require('../controllers/boardingController');
+const { requireAdmin } = require('../middleware/auth');
 
 // Routes for all boardings
-router.route('/').get(getAllBoardings).post(createBoarding);
+router.route('/').get(getAllBoardings).post(requireAdmin, createBoarding);
 
 // Routes for specific boarding by ID
-router.route('/:id').get(getBoardingById).put(updateBoarding).delete(deleteBoarding);
+router.route('/:id').get(getBoardingById).put(requireAdmin, updateBoarding).delete(requireAdmin, deleteBoarding);
 
 module.exports = router;

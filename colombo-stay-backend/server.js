@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');              // ✅ MongoDB connection
 const boardingRoutes = require('./routes/boardingRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 
 // ✅ Mount boarding routes at /api/boardings
 app.use('/api/boardings', boardingRoutes);
+app.use('/api/auth', authRoutes);
 
 // ✅ Start server
 app.listen(PORT, () => {
