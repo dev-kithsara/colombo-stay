@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix colombo-stay-frontend install && npm --prefix colombo-stay-backend install",
+  "buildCommand": "npm --prefix colombo-stay-frontend run build",
+  "outputDirectory": "colombo-stay-frontend/dist",
+  "functions": {
+    "api/index.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

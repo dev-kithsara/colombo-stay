@@ -1,15 +1,23 @@
 const mongoose = require('mongoose');
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
-    console.log('✅ MongoDB Connected Successfully!');
-    console.log(`📍 Connected to: ${conn.connection.host}`);
-    return conn;
-  } catch (error) {
-    console.error(`❌ Error connecting to MongoDB: ${error.message}`);
-    process.exit(1);
-  }
-};
+let connectionPromise;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+  if (connectionPromise) return connectionPromise;
+
+  connectionPromise = mongoose.connect(process.env.MONGODB_URI)
+    .then((conn) => {
+      console.log('MongoDB connected successfully');
+      return conn.connection;
+    })
+    .catch((error) => {
+      connectionPromise = null;
+      console.error(`MongoDB connection error: ${error.message}`);
+      throw error;
+    });
+
+  return connectionPromise;
+}
 
 module.exports = connectDB;

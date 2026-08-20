@@ -82,6 +82,23 @@ The Admin Dashboard allows an administrator to view, refresh, add and delete lis
 
 For any public deployment, change the default admin password and `JWT_SECRET` before starting the server.
 
+## Deploying on Vercel
+
+This repository includes `vercel.json` so the React frontend and Express API deploy together. Vercel serves the frontend and sends `/api/*` requests to the serverless API function.
+
+1. In Vercel, import `dev-kithsara/colombo-stay` and select `main` as the production branch.
+2. Keep the project root as the repository root. Do not select `colombo-stay-frontend` as the root directory.
+3. In **Settings -> Environment Variables**, add these variables for both Production and Preview:
+
+```text
+MONGODB_URI=<your MongoDB Atlas connection string>
+JWT_SECRET=<a long random secret>
+```
+
+4. Redeploy the `main` branch after saving the variables.
+
+The `.env` file is intentionally excluded from Git. Never paste database passwords or JWT secrets into source files, GitHub, or this README.
+
 ## API Overview
 
 | Method | Endpoint | Access | Purpose |
