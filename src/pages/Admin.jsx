@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { FaLock, FaSignOutAlt, FaTrash, FaPlus, FaSyncAlt } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { API_BASE_URL } from '../config/api';
 
-const API = 'http://localhost:5000/api';
+const API = API_BASE_URL;
 
 export default function Admin() {
   const navigate = useNavigate();

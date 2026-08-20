@@ -9,6 +9,7 @@ import {
   FaShieldAlt, FaSearch, FaPhoneAlt, FaTag,
   FaStar, FaArrowRight, FaCheckCircle,
 } from 'react-icons/fa';
+import { API_BASE_URL } from '../config/api';
 
 /* ── Data ── */
 const AREAS = [
@@ -51,7 +52,7 @@ export default function Home() {
   const fetchBoardings = async () => {
     try {
       setLoading(true); setError(null);
-      const res  = await fetch('http://localhost:5000/api/boardings');
+      const res  = await fetch(`${API_BASE_URL}/boardings`);
       if (!res.ok) throw new Error(`Server error: ${res.status}`);
       const data = await res.json();
       if (data.success && Array.isArray(data.data)) setHouses(data.data);

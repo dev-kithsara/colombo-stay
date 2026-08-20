@@ -4,6 +4,7 @@ import BoardingGrid from '../components/BoardingGrid';
 import BoardingModal from '../components/BoardingModal';
 import Footer from '../components/Footer';
 import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config/api';
 
 export default function Browse() {
   const [houses, setHouses] = useState([]);
@@ -11,7 +12,7 @@ export default function Browse() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/boardings')
+    fetch(`${API_BASE_URL}/boardings`)
       .then(res => res.json())
       .then(data => {
         if (data.success && Array.isArray(data.data)) setHouses(data.data);

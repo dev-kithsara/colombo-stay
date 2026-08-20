@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaMapMarkerAlt, FaPhone, FaTag, FaAlignLeft, FaHome, FaCheckCircle } from 'react-icons/fa';
+import { API_BASE_URL } from '../config/api';
 
 const AMENITIES = [
   { id: 'wifi',     label: 'WiFi',         emoji: '📶' },
@@ -50,7 +51,7 @@ export default function PostAd({ onBack, onAdPosted }) {
     e.preventDefault();
     setSubmitting(true); setError('');
     try {
-      const res = await fetch('http://localhost:5000/api/boardings', {
+      const res = await fetch(`${API_BASE_URL}/boardings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
