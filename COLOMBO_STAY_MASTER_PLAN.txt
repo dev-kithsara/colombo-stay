@@ -1,0 +1,537 @@
+================================================================================
+   🏠 COLOMBO STAY — ROOMSTER-LEVEL IMPLEMENTATION PLAN (SRI LANKA)
+   MERN Stack: MongoDB + Express + React + Node.js
+   Reference: https://roomster.com/
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 1: ROOMSTER vs COLOMBO STAY — FEATURES COMPARISON
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ROOMSTER FEATURES          → COLOMBO STAY (SL VERSION)
+--------------------------   -----------------------------------------
+Room Listings              → Boarding Houses (Gents/Ladies/Both)
+User Auth (Phone/Email)    → JWT Auth (Email + Password)
+Search by City             → Search by District/City (Colombo, Kandy, etc.)
+Price Filters (USD)        → Price Filters (LKR)
+Roommate Finder            → Roommate Finder (Lankan style)
+In-App Messaging           → WhatsApp Link + Contact Form
+Verified Badges            → Verified Owner Badge
+Reviews & Ratings          → Reviews & Ratings
+Photo Uploads              → Photo Uploads (Cloudinary)
+Map Integration            → Google Maps Sri Lanka
+Mobile App                 → Progressive Web App (PWA)
+Blog Section               → Sinhala/English Tips Blog
+
+SRI LANKA SPECIFIC ADDITIONS:
+- Meals Provided checkbox (very common in SL boardings)
+- Distance to University / Hospital / Bus Stand
+- Gents / Ladies / Both category (essential in SL)
+- WhatsApp contact button
+- Districts: Colombo, Kandy, Galle, Negombo, Jaffna, Matara
+- LKR currency formatting (Rs. 15,000)
+- Sinhala language support (optional later)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 2: FULL PROJECT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+colombo-stay-backend/
+├── server.js
+├── .env
+├── config/
+│   └── db.js                  ← MongoDB connection
+├── middleware/
+│   └── authMiddleware.js      ← JWT token verification (NEW)
+├── models/
+│   ├── Boarding.js            ← ✅ Done
+│   ├── User.js                ← NEW (Phase 2)
+│   ├── Review.js              ← NEW (Phase 4)
+│   └── Message.js             ← NEW (Phase 5)
+├── controllers/
+│   ├── boardingController.js  ← ✅ Done (improve in Phase 3)
+│   ├── authController.js      ← NEW (Phase 2)
+│   ├── userController.js      ← NEW (Phase 3)
+│   └── reviewController.js    ← NEW (Phase 4)
+└── routes/
+    ├── boardingRoutes.js      ← ✅ Done
+    ├── authRoutes.js          ← NEW (Phase 2)
+    ├── userRoutes.js          ← NEW (Phase 3)
+    └── reviewRoutes.js        ← NEW (Phase 4)
+
+colombo-stay-frontend/src/
+├── App.jsx                    ← ✅ Done (update routing)
+├── components/
+│   ├── Navbar.jsx             ← ✅ Done (add auth buttons)
+│   ├── Hero.jsx               ← ✅ Done (improve search)
+│   ├── BoardingCard.jsx       ← ✅ Done (needs TailwindCSS rewrite)
+│   ├── BoardingGrid.jsx       ← ✅ Done (add real filters)
+│   ├── BoardingModal.jsx      ← NEW (Phase 1)
+│   ├── PostAd.jsx             ← ✅ Done (needs API connect)
+│   └── Footer.jsx             ← ✅ Done
+├── pages/
+│   ├── HomePage.jsx           ← NEW (Phase 1)
+│   ├── LoginPage.jsx          ← NEW (Phase 2)
+│   ├── RegisterPage.jsx       ← NEW (Phase 2)
+│   ├── ListingDetailPage.jsx  ← NEW (Phase 3)
+│   ├── ProfilePage.jsx        ← NEW (Phase 3)
+│   └── AdminPage.jsx          ← NEW (Phase 6)
+├── context/
+│   └── AuthContext.jsx        ← NEW (Phase 2) - global auth state
+└── utils/
+    └── api.js                 ← NEW (Phase 2) - central fetch helper
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 3: PHASE-BY-PHASE IMPLEMENTATION PLAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 1: FIX & POLISH (Current State → Working MVP)                       ║
+║  Estimated Time: 1-2 Days                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+WHAT TO DO:
+1. Fix App.jsx → setHouses(data.data)
+2. Rewrite BoardingCard.jsx with TailwindCSS
+3. Rewrite BoardingGrid.jsx with real filters (All/Gents/Ladies/Both + sort)
+4. Fix PostAd.jsx → connect to API
+5. Add BoardingModal.jsx (click card → see full details)
+6. Add react-router-dom for page routing
+
+THEORY YOU LEARN:
+- React Props & State management
+- useEffect, useState hooks
+- fetch() API calls
+- Tailwind CSS responsive design
+
+GITHUB COPILOT COMMANDS:
+
+[BoardingCard.jsx]
+Prompt: "Rewrite this React component as a modern TailwindCSS card. Show:
+image at top (200px height, object-cover), type badge (Gents=blue, 
+Ladies=pink, Both=green) at top-left, price badge at bottom-right,
+title, location with pin icon, amenities as small chips (max 3),
+phone number, and a 'View Details' button. Add hover shadow and 
+translateY animation. Use react-icons for icons."
+
+[BoardingGrid.jsx]
+Prompt: "Rewrite with TailwindCSS. Add filter buttons for All/Gents/Ladies/Both.
+Add sort dropdown (Price Low-High, High-Low, Newest). Show result count.
+Use responsive grid: 1 col mobile, 2 cols tablet, 3-4 cols desktop.
+Pass onCardClick prop to each BoardingCard."
+
+[BoardingModal.jsx - NEW FILE]
+Prompt: "Create a React Modal component. Props: house (object), onClose (function).
+Show: full-width image, title, location, price (LKR formatted), type badge,
+all amenities as chips, full description, phone number with WhatsApp link
+(https://wa.me/94XXXXXXXXX), and close button. Dark backdrop overlay.
+Click outside to close. Use TailwindCSS."
+
+[PostAd.jsx]
+Prompt: "Update handleSubmit to POST to http://localhost:5000/api/boardings.
+Send: title, location, price (Number), type, amenities (array), 
+phone, description as JSON. Show loading spinner during submit.
+Show success message and call onAdPosted() after success.
+Show error message if request fails."
+
+[App.jsx]
+Prompt: "Extract fetch logic to a fetchBoardings() function. Call it on mount
+via useEffect. Pass onAdPosted={fetchBoardings} to PostAd component.
+Add selectedHouse state and BoardingModal component. Fix setHouses to
+use data.data since backend returns {success, count, data:[]}."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 2: USER AUTHENTICATION (Register / Login / JWT)                     ║
+║  Estimated Time: 2-3 Days                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+THEORY YOU LEARN:
+- JWT (JSON Web Token) — what it is and how it works
+- bcrypt — password hashing (never store plain passwords!)
+- React Context API — global state for logged-in user
+- Protected routes in React
+
+JWT EXPLAINED SIMPLY:
+  When user logs in → Server creates a "token" (like an ID card)
+  Frontend stores this token in localStorage
+  Every future request sends this token → Server verifies it
+  Token expires after X hours → User must login again
+
+HOW IT FLOWS:
+  User submits login form
+    → POST /api/auth/login
+    → Controller checks email + bcrypt.compare(password, hash)
+    → If correct → jwt.sign({ userId }) → send token to frontend
+    → Frontend stores token in localStorage
+    → AuthContext updates → user is now "logged in"
+    → Protected pages become accessible
+
+NEW PACKAGES TO INSTALL:
+
+Backend:
+  npm install bcryptjs jsonwebtoken
+
+Frontend:
+  (no new packages needed, use built-in fetch + localStorage)
+
+BACKEND FILES:
+
+[models/User.js]
+Prompt: "Create a Mongoose User schema with fields:
+name (String, required), email (String, required, unique, lowercase),
+password (String, required, minlength 6), phone (String),
+isOwner (Boolean, default false) - true if they post ads,
+isVerified (Boolean, default false),
+avatar (String, default ''),
+createdAt (Date, default Date.now).
+Add a pre-save hook using bcryptjs to hash password before saving.
+Add a method comparePassword(candidatePassword) that uses bcrypt.compare."
+
+[controllers/authController.js]
+Prompt: "Create Express controllers for user registration and login.
+register: validate fields, check if email exists, create new User,
+generate JWT token with jwt.sign({id: user._id}, process.env.JWT_SECRET, 
+{expiresIn: '7d'}), return token and user data (no password).
+login: find user by email, use user.comparePassword(), if wrong return 401,
+generate JWT token, return token and user data.
+Use try-catch for error handling."
+
+[middleware/authMiddleware.js]
+Prompt: "Create Express middleware called 'protect'. It reads the Bearer token
+from Authorization header, verifies with jwt.verify(), finds the user,
+attaches req.user = user, calls next(). If no token or invalid, return 401."
+
+[routes/authRoutes.js]
+Prompt: "Create Express router with POST /register and POST /login routes
+using authController. Also GET /me (protected with authMiddleware) to
+return current user profile."
+
+FRONTEND FILES:
+
+[context/AuthContext.jsx - NEW FILE]
+Prompt: "Create React Context for authentication. Store: user (object), 
+token (string), loading (boolean). Provide: login(token, user) function
+that saves to localStorage and state, logout() function that clears
+localStorage and state, isLoggedIn (boolean computed from token).
+On mount, check localStorage for existing token and auto-login.
+Export useAuth() custom hook."
+
+[pages/LoginPage.jsx]
+Prompt: "Create a modern login page with TailwindCSS. Form with email and
+password fields. On submit, POST to http://localhost:5000/api/auth/login.
+If success, call auth.login(data.token, data.user) from useAuth() context.
+Redirect to home page. Show loading state and error messages. 
+Add link to Register page."
+
+[pages/RegisterPage.jsx]
+Prompt: "Create a register page with TailwindCSS. Fields: name, email,
+phone, password, confirmPassword. Account type selector: 
+'I want to find a room' (isOwner=false) or 'I want to list my room' 
+(isOwner=true). POST to /api/auth/register. On success, auto-login
+and redirect home. Show validation errors."
+
+[Navbar.jsx - UPDATE]
+Prompt: "Update Navbar to show Login/Register buttons when not logged in.
+When logged in (useAuth().isLoggedIn), show user avatar/name and
+a Logout button. Use React Router Link components for navigation."
+
+ENV UPDATE (backend .env):
+Add: JWT_SECRET=colombostay_secret_key_change_this_in_production_2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 3: ENHANCED LISTINGS + USER PROFILES                                ║
+║  Estimated Time: 3-4 Days                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+THEORY YOU LEARN:
+- React Router v6 (useNavigate, useParams, Link)
+- Dynamic routing (/listings/:id)
+- Cloudinary for image uploads
+- FormData for file upload from browser
+
+NEW FEATURES:
+1. Individual listing page (/listings/:id)
+2. User profile page (/profile/:id)
+3. Photo upload for listings (Cloudinary)
+4. "My Listings" section in profile
+5. Edit/Delete own listings
+
+NEW PACKAGES:
+Frontend: npm install react-router-dom
+Backend: npm install multer cloudinary multer-storage-cloudinary
+
+[Boarding.js - UPDATE Schema]
+Prompt: "Update Boarding mongoose schema to add:
+images (array of Strings, for multiple photos),
+district (String, enum: Colombo/Kandy/Galle/Negombo/Jaffna/Matara/Other),
+nearbyLandmarks (String, e.g. '500m to University of Colombo'),
+availableFrom (Date),
+isAvailable (Boolean, default true),
+viewCount (Number, default 0),
+owner (ObjectId ref User, required) - who posted this listing."
+
+[ListingDetailPage.jsx]
+Prompt: "Create a listing detail page using useParams to get ID from URL.
+Fetch GET /api/boardings/:id on mount. Show: image gallery (if multiple),
+title, full location, price with LKR formatting, type badge,
+all amenities, full description, nearby landmarks,
+owner info card with avatar and name, WhatsApp button
+(https://wa.me/94{phone}), phone number, 
+similar listings section at bottom. Use TailwindCSS."
+
+[ProfilePage.jsx]
+Prompt: "Create user profile page. If viewing own profile (useAuth),
+show editable fields (name, phone, avatar). Show 'My Listings' tab
+with all boardings posted by this user. Each listing has Edit/Delete buttons.
+If viewing other profile, show read-only info and their listings.
+Fetch GET /api/users/:id and GET /api/boardings?owner={id}."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 4: REVIEWS & RATINGS                                                ║
+║  Estimated Time: 2 Days                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+THEORY YOU LEARN:
+- MongoDB populate() — joining related documents
+- Reference vs Embedded documents in MongoDB
+- Star rating UI in React
+
+DATA STRUCTURE:
+Review Document:
+{
+  listing: ObjectId (ref: Boarding),
+  reviewer: ObjectId (ref: User),
+  rating: Number (1-5),
+  comment: String,
+  createdAt: Date
+}
+
+[models/Review.js]
+Prompt: "Create Mongoose Review schema with: listing (ObjectId ref Boarding, 
+required), reviewer (ObjectId ref User, required), rating (Number, min 1 max 5,
+required), comment (String, required), createdAt (Date, default now).
+Add a static method to calculate average rating for a listing."
+
+[reviewController.js]
+Prompt: "Create CRUD controllers for reviews:
+getReviewsForListing: find all reviews for a listing, populate reviewer name/avatar.
+createReview: only logged-in users (protect middleware), one review per listing,
+save review and update listing's averageRating field.
+deleteReview: only review owner or admin can delete."
+
+[StarRating.jsx Component]
+Prompt: "Create a StarRating React component. Props: rating (number), 
+interactive (boolean), onRate (function). Show 5 stars filled/empty based on
+rating. If interactive=true, user can click to set rating. Use TailwindCSS
+with yellow stars. Show rating number and review count."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 5: MESSAGING SYSTEM                                                 ║
+║  Estimated Time: 3-4 Days                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+THEORY YOU LEARN:
+- Socket.io for real-time communication
+- Message threads/conversations
+- Notification system
+
+NOTE: For MVP, WhatsApp redirect is enough. Full chat is advanced.
+
+SIMPLE VERSION (WhatsApp):
+  In listing detail → Button: "Chat on WhatsApp"
+  Link: https://wa.me/94771234567?text=Hi, I saw your listing on ColomboStay
+
+ADVANCED VERSION (In-App Chat):
+  npm install socket.io (backend)
+  npm install socket.io-client (frontend)
+
+[Message Schema]
+Prompt: "Create Mongoose Message schema: sender (ObjectId ref User),
+receiver (ObjectId ref User), listing (ObjectId ref Boarding), 
+text (String), read (Boolean default false), createdAt (Date default now).
+Create a Conversation schema that groups messages between two users."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  PHASE 6: ADMIN PANEL                                                      ║
+║  Estimated Time: 2 Days                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+FEATURES:
+- View all users
+- View all listings
+- Delete spam/fake listings
+- Verify user badges
+- View site statistics
+
+[AdminPage.jsx]
+Prompt: "Create admin dashboard with TailwindCSS. Show tabs:
+Overview (stats: total users, total listings, new today),
+All Listings (table with delete button),
+All Users (table with verify/ban buttons).
+Protect this route so only admin users can access it.
+Check user.isAdmin from AuthContext."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 4: MERN THEORY CONCEPTS (What you learn in each phase)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CONCEPT                   PHASE   EXPLANATION
+─────────────────────────────────────────────────────────────────────────────
+useState                  1       Component-level data storage
+useEffect                 1       Run code on mount / data changes
+Props                     1       Pass data between parent-child components
+fetch() API               1       HTTP calls from browser to backend
+TailwindCSS               1       Utility-first CSS framework
+React Router              3       Navigate between pages without reload
+useParams                 3       Read URL parameters (/listings/:id)
+Context API               2       Share state across all components
+JWT Authentication        2       Stateless user sessions
+bcrypt                    2       One-way password hashing
+Mongoose populate()       3/4     Join related MongoDB documents
+MongoDB Aggregation       4       Complex queries (avg rating, counts)
+Socket.io                 5       Real-time bidirectional communication
+Protected Routes          2/6     Redirect non-logged-in users
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 5: SRI LANKA LOCATIONS DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DISTRICTS (for dropdown):
+['Colombo', 'Kandy', 'Galle', 'Negombo', 'Jaffna', 'Matara',
+ 'Kurunegala', 'Anuradhapura', 'Ratnapura', 'Badulla', 'Trincomalee']
+
+COLOMBO SUB-AREAS:
+['Bambalapitiya', 'Borella', 'Nugegoda', 'Maradana', 'Dehiwala',
+ 'Rajagiriya', 'Wellawatte', 'Colombo 07', 'Colombo 03', 'Maharagama',
+ 'Kirulapone', 'Narahenpita', 'Kotahena', 'Pettah', 'Fort']
+
+COMMON AMENITIES (Sri Lanka):
+['WiFi', 'AC', 'Fan', 'Hot Water', 'Meals Provided', 'Parking',
+ 'Security', 'Attached Bathroom', 'Common Kitchen', 'TV', 
+ 'Washing Machine', 'Backup Power', 'CCTV']
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 6: COMPLETE PACKAGE LIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACKEND (install in colombo-stay-backend):
+  npm install express mongoose dotenv cors          ← Phase 1 (already done)
+  npm install bcryptjs jsonwebtoken                 ← Phase 2
+  npm install multer cloudinary                     ← Phase 3
+  npm install socket.io                             ← Phase 5
+  npm install --save-dev nodemon                    ← Dev only
+
+FRONTEND (install in colombo-stay-frontend):
+  npm install react-router-dom                      ← Phase 3
+  npm install react-icons                           ← Phase 1
+  npm install axios                                 ← Phase 2 (replace fetch)
+  npm install socket.io-client                      ← Phase 5
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 7: IMPLEMENTATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PHASE 1 — WORKING MVP:
+[ ] Fix App.jsx (setHouses(data.data))
+[ ] Rewrite BoardingCard.jsx (TailwindCSS)
+[ ] Rewrite BoardingGrid.jsx (real filters)
+[ ] Add BoardingModal.jsx
+[ ] Fix PostAd.jsx (API connect)
+[ ] Test: Post Ad → shows in listings
+
+PHASE 2 — USER AUTH:
+[ ] Install: bcryptjs, jsonwebtoken
+[ ] Create models/User.js
+[ ] Create controllers/authController.js
+[ ] Create middleware/authMiddleware.js
+[ ] Create routes/authRoutes.js
+[ ] Create context/AuthContext.jsx
+[ ] Create LoginPage.jsx
+[ ] Create RegisterPage.jsx
+[ ] Update Navbar.jsx (show user)
+[ ] Test: Register → Login → JWT token stored
+
+PHASE 3 — ENHANCED LISTINGS:
+[ ] Install react-router-dom
+[ ] Update App.jsx with Router and Routes
+[ ] Update Boarding.js schema (owner, images, district)
+[ ] Create ListingDetailPage.jsx (/listings/:id)
+[ ] Create ProfilePage.jsx (/profile/:id)
+[ ] Test: Click listing → detail page loads
+
+PHASE 4 — REVIEWS:
+[ ] Create models/Review.js
+[ ] Create reviewController.js and routes
+[ ] Create StarRating.jsx component
+[ ] Add reviews section to ListingDetailPage
+[ ] Test: Submit review → shows on listing
+
+PHASE 5 — MESSAGING:
+[ ] Add WhatsApp button to listings (simple)
+[ ] Optional: Install socket.io for real chat
+[ ] Test: WhatsApp button opens correctly
+
+PHASE 6 — ADMIN:
+[ ] Add isAdmin field to User model
+[ ] Create AdminPage.jsx (protected)
+[ ] Test: Admin can delete listings
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 8: HOW TO RUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Terminal 1 (Backend):
+  cd C:\fullstackopen\colombo-stay-backend
+  npm run dev
+  → Server: http://localhost:5000
+  → MongoDB: Connected to colombostay
+
+Terminal 2 (Frontend):
+  cd C:\fullstackopen\colombo-stay-frontend
+  npm run dev
+  → App: http://localhost:5173
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PART 9: CURRENT STATUS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DONE:
+  - Backend CRUD API (boardings)
+  - MongoDB Atlas connected (colombostay DB)
+  - Frontend UI (Hero, Navbar, PostAd form, Footer)
+  - Post Ad saves to correct DB collection
+
+⚠️ IN PROGRESS (Phase 1 fixes):
+  - App.jsx bug (setHouses(data.data))
+  - BoardingCard TailwindCSS rewrite
+  - BoardingModal (detail popup)
+  - PostAd API connection
+
+🔲 TODO:
+  - Phase 2: User Auth
+  - Phase 3: Enhanced listings + routing
+  - Phase 4: Reviews
+  - Phase 5: Messaging
+  - Phase 6: Admin Panel
+
+================================================================================
+  ColomboStay — Sri Lanka's #1 Boarding House Finder
+  Inspired by Roomster.com | Built with MERN Stack
+  Made by: dev-kithsara | 2026
+================================================================================

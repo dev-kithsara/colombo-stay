@@ -1,15 +1,1 @@
-.app-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
-  background: #0f172a;
-  color: #fff;
-}
-
-.footer-image {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
-}
+/* Footer is fully Tailwind-based — this file is intentionally minimal */
