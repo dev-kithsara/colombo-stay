@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const boardingRoutes = require('./routes/boardingRoutes');
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/boardings', boardingRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 
 if (require.main === module) {
   const port = process.env.PORT || 5000;

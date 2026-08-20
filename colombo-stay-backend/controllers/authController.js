@@ -11,14 +11,14 @@ exports.login = async (req, res) => {
     if (!email || !password) return res.status(400).json({ success: false, message: 'Email and password are required' });
 
     const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
-    if (!user || !(await user.matchesPassword(password))) {
+    if (!user || user.isActive === false || !(await user.matchesPassword(password))) {
       return res.status(401).json({ success: false, message: 'Invalid email or password' });
     }
 
     res.json({
       success: true,
       token: createToken(user),
-      user: { name: user.name, email: user.email, role: user.role }
+      user: { name: user.name, email: user.email, role: user.role, isActive: user.isActive !== false }
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Could not sign in', error: error.message });
@@ -26,5 +26,5 @@ exports.login = async (req, res) => {
 };
 
 exports.me = (req, res) => {
-  res.json({ success: true, user: { name: req.user.name, email: req.user.email, role: req.user.role } });
+  res.json({ success: true, user: { name: req.user.name, email: req.user.email, role: req.user.role, isActive: req.user.isActive !== false } });
 };

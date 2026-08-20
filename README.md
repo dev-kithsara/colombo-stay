@@ -8,8 +8,10 @@ ColomboStay is a full-stack boarding-house discovery platform for Sri Lanka. Ten
 - Search, room-type filters, sorting and grid/list layouts
 - Listing details with amenities and direct WhatsApp/contact actions
 - MongoDB Atlas-backed boarding listings with repeatable demo seeding
-- JWT-protected admin authentication and listing management dashboard
-- Admin-only create, update and delete APIs
+- JWT-protected admin authentication and operational dashboard
+- Listing moderation: create, edit, hide/show and delete listings
+- Admin-user management: create additional admins and enable/disable accounts
+- Dashboard statistics for active, hidden and recently added listings
 
 ## Tech Stack
 
@@ -78,7 +80,13 @@ Email:    admin@colombostay.lk
 Password: ColomboStay@2026!
 ```
 
-The Admin Dashboard allows an administrator to view, refresh, add and delete listings. All write operations require an admin JWT token.
+The Admin Dashboard provides three operational views:
+
+- **Overview**: listing and administrator counts, plus recent listings
+- **Listings**: create, edit, hide/show and delete boarding-house listings
+- **Admin Users**: add another administrator and enable or disable an account
+
+Hidden listings are excluded from the public catalogue but remain available to administrators. All dashboard operations require an admin JWT token. Administrators cannot disable their own signed-in account.
 
 For any public deployment, change the default admin password and `JWT_SECRET` before starting the server.
 
@@ -107,6 +115,11 @@ The `.env` file is intentionally excluded from Git. Never paste database passwor
 | `GET` | `/api/boardings/:id` | Public | Read one listing |
 | `POST` | `/api/auth/login` | Public | Sign in as admin |
 | `GET` | `/api/auth/me` | Admin | Validate current session |
+| `GET` | `/api/admin/dashboard` | Admin | Dashboard statistics and recent listings |
+| `GET` | `/api/admin/users` | Admin | List administrator accounts |
+| `POST` | `/api/admin/users` | Admin | Create an administrator account |
+| `PATCH` | `/api/admin/users/:id` | Admin | Update an administrator account |
+| `GET` | `/api/boardings/admin/all` | Admin | View all listings, including hidden listings |
 | `POST` | `/api/boardings` | Admin | Create a listing |
 | `PUT` | `/api/boardings/:id` | Admin | Update a listing |
 | `DELETE` | `/api/boardings/:id` | Admin | Delete a listing |

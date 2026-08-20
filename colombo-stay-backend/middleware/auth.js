@@ -9,7 +9,7 @@ exports.requireAdmin = async (req, res, next) => {
 
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(payload.userId);
-    if (!user || user.role !== 'admin') {
+    if (!user || user.role !== 'admin' || user.isActive === false) {
       return res.status(403).json({ success: false, message: 'Admin access required' });
     }
 

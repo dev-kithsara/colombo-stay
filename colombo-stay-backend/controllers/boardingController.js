@@ -4,7 +4,7 @@ const Boarding = require('../models/Boarding');
 exports.getAllBoardings = async (req, res) => {
   try {
     const { location, type, minPrice, maxPrice } = req.query;
-    let query = {};
+    const query = req.user ? {} : { status: { $ne: 'hidden' } };
 
     // Filter by location (case-insensitive regex)
     if (location) {
@@ -68,7 +68,7 @@ exports.getBoardingById = async (req, res) => {
 // 3. CREATE new boarding
 exports.createBoarding = async (req, res) => {
   try {
-    const { title, location, price, type, amenities, phone, description, image } = req.body;
+    const { title, location, price, type, amenities, phone, description, image, status } = req.body;
     
     // Validation
     if (!title || !location || !price || !type) {
@@ -86,7 +86,8 @@ exports.createBoarding = async (req, res) => {
       amenities,
       phone,
       description,
-      image
+      image,
+      status: status === 'hidden' ? 'hidden' : 'active'
     });
     
     const savedBoarding = await newBoarding.save();
@@ -109,7 +110,10 @@ exports.createBoarding = async (req, res) => {
 exports.updateBoarding = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const allowedFields = ['title', 'location', 'price', 'type', 'amenities', 'phone', 'description', 'image', 'status'];
+    const updateData = Object.fromEntries(
+      allowedFields.filter((field) => req.body[field] !== undefined).map((field) => [field, req.body[field]])
+    );
     
     const updatedBoarding = await Boarding.findByIdAndUpdate(
       id,

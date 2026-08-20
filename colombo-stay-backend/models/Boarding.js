@@ -22,6 +22,7 @@ const boardingSchema = new mongoose.Schema({
   phone: String,
   description: String,
   image: String,
+  status: { type: String, enum: ['active', 'hidden'], default: 'active' },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Boarding', boardingSchema);
