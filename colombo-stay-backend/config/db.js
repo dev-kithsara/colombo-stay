@@ -6,7 +6,10 @@ async function connectDB() {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
   if (connectionPromise) return connectionPromise;
 
-  connectionPromise = mongoose.connect(process.env.MONGODB_URI)
+  connectionPromise = mongoose.connect(process.env.MONGODB_URI, {
+    serverSelectionTimeoutMS: 25000,
+    connectTimeoutMS: 25000
+  })
     .then((conn) => {
       console.log('MongoDB connected successfully');
       return conn.connection;

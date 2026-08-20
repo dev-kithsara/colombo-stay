@@ -10,6 +10,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Serverless requests must wait for the shared MongoDB connection before routes query models.
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch {
+    res.status(503).json({ success: false, message: 'Database is temporarily unavailable. Please try again.' });
+  }
+});
+
 app.get('/', (req, res) => {
   res.json({ message: 'ColomboStay API is running' });
 });
